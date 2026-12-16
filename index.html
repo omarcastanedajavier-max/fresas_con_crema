@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresa &amp; Nube — Fresas con Crema Artesanales</title>
+
+  <!-- Google Fonts: Fraunces (títulos elegantes) y Plus Jakarta Sans (texto limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de paleta y tipografía en Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: {
+              50: '#FFFBF7',
+              100: '#FFF4EB',
+              200: '#FCE8D5',
+              300: '#F5D0B5',
+            },
+            fresa: {
+              100: '#FFE4EA',
+              200: '#FECDD7',
+              400: '#F47292',
+              500: '#E11D48',
+              600: '#BE123C',
+            },
+            choco: {
+              700: '#5C3A31',
+              800: '#4A2C2A',
+              900: '#2E1A18',
+            }
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(74, 44, 42, 0.10)',
+            card: '0 14px 35px -12px rgba(225, 29, 72, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animación suave al cambiar de pestaña */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Animación flotante sutil para ilustración principal */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    /* Estilo de barra de desplazamiento */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF4EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F47292;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="bg-crema-50 text-choco-800 font-sans antialiased selection:bg-fresa-200 selection:text-choco-900 overflow-x-hidden">
+
+  <!-- ==================== NAVEGACIÓN SUPERIOR FIJA ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-crema-50/90 backdrop-blur-md border-b border-crema-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo de la marca -->
+        <button onclick="switchTab('inicio')" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-fresa-500 to-fresa-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- SVG Logo Fresa & Nube -->
+            <svg class="w-7 h-7 text-white" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 31C12.5 29.5 8 23.5 8 17C8 12.8 11.2 10 15 10C16.3 10 17.3 10.4 18 11C18.7 10.4 19.7 10 21 10C24.8 10 28 12.8 28 17C28 23.5 23.5 29.5 18 31Z" fill="#FFF8F3"/>
+              <path d="M14 9C14.8 6.5 16.5 5 18 5C19.5 5 21.2 6.5 22 9" stroke="#FFF8F3" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="14.5" cy="17" r="1.2" fill="#E11D48"/>
+              <circle cx="21.5" cy="17" r="1.2" fill="#E11D48"/>
+              <circle cx="18" cy="22" r="1.2" fill="#E11D48"/>
+              <circle cx="15" cy="25" r="1" fill="#E11D48"/>
+              <circle cx="21" cy="25" r="1" fill="#E11D48"/>
+            </svg>
+          </div>
+          <div class="text-left">
+            <span class="block font-display font-bold text-xl leading-none text-choco-900">Fresa &amp; Nube</span>
+            <span class="block text-[11px] font-semibold tracking-wider uppercase text-fresa-500 mt-0.5">Artesanales</span>
+          </div>
+        </button>
+
+        <!-- Pestañas de navegación (Escritorio) -->
+        <nav class="hidden lg:flex items-center gap-1 bg-crema-100/80 p-1.5 rounded-full border border-crema-200/70" aria-label="Navegación principal">
+          <button data-tab="inicio" onclick="switchTab('inicio')" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition-all">Inicio</button>
+          <button data-tab="menu" onclick="switchTab('menu')" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition-all">Menú</button>
+          <button data-tab="arma" onclick="switchTab('arma')" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition-all">Arma tu Vaso</button>
+          <button data-tab="nosotros" onclick="switchTab('nosotros')" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition-all">Nosotros</button>
+          <button data-tab="resenas" onclick="switchTab('resenas')" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition-all">Reseñas</button>
+          <button data-tab="contacto" onclick="switchTab('contacto')" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition-all">Contacto y Eventos</button>
+        </nav>
+
+        <!-- Acciones derechas: Carrito + Menú móvil -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-choco-800 hover:bg-choco-900 text-crema-50 px-4 py-2.5 rounded-full font-semibold text-sm shadow-md transition-all active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span class="hidden sm:inline">Carrito</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-fresa-500 text-white rounded-full">0</span>
+          </button>
+
+          <!-- Botón menú hamburguesa móvil -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-crema-100 text-choco-800 hover:bg-crema-200 transition-colors" aria-label="Abrir menú">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-crema-50 border-b border-crema-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button data-tab="inicio" onclick="switchTab('inicio'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors">Inicio</button>
+      <button data-tab="menu" onclick="switchTab('menu'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors">Menú</button>
+      <button data-tab="arma" onclick="switchTab('arma'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors">Arma tu Vaso</button>
+      <button data-tab="nosotros" onclick="switchTab('nosotros'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors">Nosotros</button>
+      <button data-tab="resenas" onclick="switchTab('resenas'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors">Reseñas</button>
+      <button data-tab="contacto" onclick="switchTab('contacto'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors">Contacto y Eventos</button>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENIDO PRINCIPAL (6 PESTAÑAS) ==================== -->
+  <main class="pt-24 pb-20 min-h-screen">
+
+    <!-- ==================== PESTAÑA 1: INICIO ==================== -->
+    <section id="tab-inicio" class="tab-panel active">
+      <!-- Hero Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-crema-100 via-fresa-100/60 to-crema-200/80 border border-crema-200 p-8 sm:p-12 lg:p-16 shadow-soft">
+          <!-- Círculos decorativos de fondo -->
+          <div class="absolute -top-20 -right-20 w-72 h-72 bg-fresa-200/50 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-crema-300/40 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-fresa-600 text-xs font-bold tracking-wide uppercase shadow-sm">
+                <span>🍓</span> Recién preparadas todos los días
+              </span>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-choco-900 leading-[1.1]">
+                El sabor más <span class="text-fresa-500">cremoso</span> y fresco en cada cucharada
+              </h1>
+              <p class="text-base sm:text-lg text-choco-700 max-w-xl leading-relaxed">
+                En <strong>Fresa &amp; Nube</strong> combinamos fresas seleccionadas a mano cada mañana con nuestra crema artesanal batida en frío y tus toppings favoritos. Un antojo irresistible hecho con amor.
+              </p>
+              <div class="flex flex-wrap gap-4 pt-2">
+                <button onclick="switchTab('menu')" class="px-7 py-4 rounded-full bg-fresa-500 hover:bg-fresa-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-fresa-500/25 transition-all hover:-translate-y-0.5 active:scale-95">
+                  Ver Menú Completo
+                </button>
+                <button onclick="switchTab('arma')" class="px-7 py-4 rounded-full bg-white hover:bg-crema-100 text-choco-900 border-2 border-choco-800/15 font-bold text-sm sm:text-base shadow-sm transition-all hover:-translate-y-0.5 active:scale-95">
+                  ✨ Arma tu Vaso
+                </button>
+              </div>
+              <div class="flex items-center gap-6 pt-4 text-sm text-choco-700 font-medium">
+                <div class="flex items-center gap-2">
+                  <span class="text-fresa-500 text-lg">★</span> 4.9/5 (320+ reseñas)
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-fresa-500 text-lg">⏱</span> Listas en 5 min
+                </div>
+              </div>
+            </div>
+
+            <!-- Ilustración SVG Hero Vaso Artesanal -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-72 h-72 sm:w-80 sm:h-80 animate-float">
+                <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Sombra base -->
+                  <ellipse cx="160" cy="295" rx="85" ry="14" fill="#4A2C2A" fill-opacity="0.12"/>
+                  <!-- Vaso transparente -->
+                  <path d="M85 110 L105 275 C107 285 120 290 160 290 C200 290 213 285 215 275 L235 110 Z" fill="#FFF8F3" stroke="#E8D3C3" stroke-width="4"/>
+                  <!-- Capa inferior de crema -->
+                  <path d="M98 205 L107 273 C109 281 122 286 160 286 C198 286 211 281 213 273 L222 205 Z" fill="#FDEBD9"/>
+                  <!-- Capa de fresas cortadas -->
+                  <circle cx="128" cy="225" r="18" fill="#E11D48"/>
+                  <circle cx="162" cy="235" r="20" fill="#BE123C"/>
+                  <circle cx="195" cy="222" r="17" fill="#E11D48"/>
+                  <circle cx="145" cy="185" r="19" fill="#F43F5E"/>
+                  <circle cx="182" cy="182" r="18" fill="#E11D48"/>
+                  <circle cx="118" cy="175" r="15" fill="#BE123C"/>
+                  <!-- Crema batida superior (nube) -->
+                  <path d="M82 115 C82 85 110 75 125 82 C135 58 185 58 195 82 C210 75 238 85 238 115 C238 135 218 148 160 148 C102 148 82 135 82 115 Z" fill="#FFFFFF" stroke="#F5E4D7" stroke-width="3"/>
+                  <!-- Chorrito de Nutella / Chocolate -->
+                  <path d="M115 95 Q130 135 140 112 T165 125 T195 105" fill="none" stroke="#5C3A31" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Fresa entera coronando -->
+                  <path d="M160 35 C144 35 136 48 140 62 C144 74 154 84 160 86 C166 84 176 74 180 62 C184 48 176 35 160 35 Z" fill="#E11D48"/>
+                  <path d="M150 37 L160 28 L170 37 L160 42 Z" fill="#16A34A"/>
+                  <circle cx="153" cy="52" r="1.8" fill="#FFE4EA"/>
+                  <circle cx="166" cy="54" r="1.8" fill="#FFE4EA"/>
+                  <circle cx="160" cy="66" r="1.8" fill="#FFE4EA"/>
+                  <!-- Chispas y nuez -->
+                  <circle cx="122" cy="105" r="4" fill="#92400E"/>
+                  <circle cx="198" cy="102" r="4.5" fill="#78350F"/>
+                  <circle cx="145" cy="96" r="3.5" fill="#4A2C2A"/>
+                  <circle cx="178" cy="94" r="3.5" fill="#92400E"/>
+                  <!-- Etiqueta del vaso -->
+                  <rect x="122" y="192" width="76" height="36" rx="10" fill="#FFFBF7" fill-opacity="0.92" stroke="#F47292" stroke-width="1.5"/>
+                  <text x="160" y="214" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="700" fill="#4A2C2A">Fresa &amp; Nube</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos Estrella -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Los favoritos</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-choco-900 mt-1">Nuestros Productos Estrella</h2>
+          </div>
+          <button onclick="switchTab('menu')" class="text-fresa-600 font-bold text-sm hover:underline flex items-center gap-1">
+            Ver todo el menú <span>→</span>
+          </button>
+        </div>
+
+        <div id="featured-products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- Por qué elegirnos -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-[2rem] border border-crema-200 p-8 sm:p-12 shadow-soft">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Nuestra promesa</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-choco-900 mt-1">¿Por qué elegir Fresa &amp; Nube?</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-6 rounded-2xl bg-crema-50 border border-crema-200/70">
+              <div class="w-12 h-12 rounded-2xl bg-fresa-100 text-2xl flex items-center justify-center mb-4">🍓</div>
+              <h3 class="font-display text-xl font-bold text-choco-900 mb-2">Fresas Frescas del Día</h3>
+              <p class="text-sm text-choco-700 leading-relaxed">Seleccionamos fresas dulces de temporada cada mañana, lavadas y desinfectadas con proceso grado alimenticio.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-crema-50 border border-crema-200/70">
+              <div class="w-12 h-12 rounded-2xl bg-crema-200 text-2xl flex items-center justify-center mb-4">☁️</div>
+              <h3 class="font-display text-xl font-bold text-choco-900 mb-2">Crema Receta Secreta</h3>
+              <p class="text-sm text-choco-700 leading-relaxed">Textura ultra suave tipo nube, preparada en pequeños lotes con vainilla natural y el balance exacto de dulzura.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-crema-50 border border-crema-200/70">
+              <div class="w-12 h-12 rounded-2xl bg-fresa-100 text-2xl flex items-center justify-center mb-4">🍫</div>
+              <h3 class="font-display text-xl font-bold text-choco-900 mb-2">Toppings Premium</h3>
+              <p class="text-sm text-choco-700 leading-relaxed">Desde Nutella original y Ferrero Rocher hasta mazapán artesanal, nuez tostada y granola crujiente de la casa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 2: MENÚ ==================== -->
+    <section id="tab-menu" class="tab-panel">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Catálogo Artesanal</span>
+          <h2 class="font-display text-4xl font-bold text-choco-900 mt-1">Nuestro Menú</h2>
+          <p class="text-choco-700 mt-2">Elige tus favoritas y agrégalas directo a tu pedido. Precios en pesos mexicanos (MXN).</p>
+        </div>
+
+        <!-- Filtros de categoría -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="menu-filters">
+          <button onclick="setMenuFilter('Todos')" data-cat="Todos" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all">Todos</button>
+          <button onclick="setMenuFilter('Clásicas')" data-cat="Clásicas" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all">Clásicas</button>
+          <button onclick="setMenuFilter('Especiales')" data-cat="Especiales" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all">Especiales</button>
+          <button onclick="setMenuFilter('Postres y Malteadas')" data-cat="Postres y Malteadas" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all">Postres y Malteadas</button>
+        </div>
+
+        <!-- Grid de productos -->
+        <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 3: ARMA TU VASO ==================== -->
+    <section id="tab-arma" class="tab-panel">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Personalizador Interactivo</span>
+          <h2 class="font-display text-4xl font-bold text-choco-900 mt-1">Arma tu Vaso Perfecto</h2>
+          <p class="text-choco-700 mt-2">Elige paso a paso tu tamaño, crema, toppings y jarabe. Mira cómo cobra vida tu creación en tiempo real.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Controles paso a paso -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- Paso 1: Tamaño -->
+            <div class="bg-white rounded-3xl border border-crema-200 p-6 shadow-soft">
+              <h3 class="font-display text-xl font-bold text-choco-900 mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-fresa-500 text-white text-sm flex items-center justify-center font-sans">1</span>
+                Elige el tamaño
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="custom-sizes"></div>
+            </div>
+
+            <!-- Paso 2: Tipo de Crema -->
+            <div class="bg-white rounded-3xl border border-crema-200 p-6 shadow-soft">
+              <h3 class="font-display text-xl font-bold text-choco-900 mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-fresa-500 text-white text-sm flex items-center justify-center font-sans">2</span>
+                Tipo de crema
+              </h3>
+              <div class="grid sm:grid-cols-2 gap-3" id="custom-creams"></div>
+            </div>
+
+            <!-- Paso 3: Toppings -->
+            <div class="bg-white rounded-3xl border border-crema-200 p-6 shadow-soft">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-choco-900 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-fresa-500 text-white text-sm flex items-center justify-center font-sans">3</span>
+                  Agrega tus toppings
+                </h3>
+                <span class="text-xs font-semibold text-fresa-600 bg-fresa-100 px-3 py-1 rounded-full">+$12 MXN c/u</span>
+              </div>
+              <div class="flex flex-wrap gap-2.5" id="custom-toppings"></div>
+            </div>
+
+            <!-- Paso 4: Jarabe -->
+            <div class="bg-white rounded-3xl border border-crema-200 p-6 shadow-soft">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-choco-900 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-fresa-500 text-white text-sm flex items-center justify-center font-sans">4</span>
+                  Toque final de jarabe
+                </h3>
+                <span class="text-xs font-semibold text-choco-700 bg-crema-100 px-3 py-1 rounded-full">Incluido</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="custom-syrups"></div>
+            </div>
+          </div>
+
+          <!-- Vista previa en vivo y resumen -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="bg-white rounded-3xl border border-crema-200 p-6 sm:p-8 shadow-card">
+              <h3 class="font-display text-2xl font-bold text-choco-900 text-center mb-4">Tu Vaso Personalizado</h3>
+
+              <!-- Ilustración SVG dinámica del vaso -->
+              <div id="custom-cup-preview" class="flex justify-center my-4">
+                <!-- Generado dinámicamente -->
+              </div>
+
+              <!-- Detalles elegidos -->
+              <div class="bg-crema-50 rounded-2xl p-4 border border-crema-200/70 space-y-2 text-sm mb-6">
+                <div class="flex justify-between">
+                  <span class="text-choco-700">Tamaño:</span>
+                  <span id="summary-size" class="font-bold text-choco-900">Mediano</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-choco-700">Crema:</span>
+                  <span id="summary-cream" class="font-bold text-choco-900">Clásica de la casa</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-choco-700">Toppings:</span>
+                  <span id="summary-toppings" class="font-bold text-choco-900 text-right">Ninguno</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-choco-700">Jarabe:</span>
+                  <span id="summary-syrup" class="font-bold text-choco-900">Lechera</span>
+                </div>
+              </div>
+
+              <!-- Precio total y botón agregar -->
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-sm font-semibold text-choco-700">Total de tu vaso:</span>
+                <span id="custom-total-price" class="font-display text-3xl font-extrabold text-fresa-600">$75 MXN</span>
+              </div>
+
+              <button onclick="addCustomCupToCart()" class="w-full py-4 rounded-full bg-fresa-500 hover:bg-fresa-600 text-white font-bold text-base shadow-lg shadow-fresa-500/25 transition-all active:scale-95">
+                Agregar al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 4: NOSOTROS ==================== -->
+    <section id="tab-nosotros" class="tab-panel">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-12">
+        <div class="bg-white rounded-[2rem] border border-crema-200 p-8 sm:p-12 shadow-soft grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Nuestra Historia</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-choco-900">Nacimos de una receta familiar y el amor por lo artesanal</h2>
+            <p class="text-choco-700 leading-relaxed">
+              <strong>Fresa &amp; Nube</strong> comenzó en 2021 en una pequeña cocina familiar con un objetivo sencillo: rescatar el auténtico sabor de las fresas con crema tradicionales, elevándolas con ingredientes de pastelería fina y una textura ligera como una nube.
+            </p>
+            <p class="text-choco-700 leading-relaxed">
+              Hoy trabajamos directamente con productores locales de fresa fresca para garantizar frutos rojos, dulces y firmes en cada temporada. Cada vaso se arma al momento para que disfrutes la temperatura y frescura ideales.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-xs bg-gradient-to-br from-fresa-100 to-crema-200 rounded-3xl p-8 text-center border border-crema-300/60">
+              <div class="text-6xl mb-4">🍓✨</div>
+              <p class="font-display text-2xl font-bold text-choco-900">+25,000</p>
+              <p class="text-sm text-choco-700 font-medium mt-1">Vasos artesanales servidos con sonrisas</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proceso artesanal -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Calidad e Higiene</span>
+            <h3 class="font-display text-3xl font-bold text-choco-900 mt-1">Nuestro Proceso Artesanal</h3>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-3xl p-6 border border-crema-200 shadow-soft">
+              <span class="text-3xl font-display font-extrabold text-fresa-400">01</span>
+              <h4 class="font-display text-lg font-bold text-choco-900 mt-2 mb-2">Selección Diaria</h4>
+              <p class="text-sm text-choco-700">Escogemos manualmente fresa por fresa buscando el punto exacto de madurez y dulzor natural.</p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-crema-200 shadow-soft">
+              <span class="text-3xl font-display font-extrabold text-fresa-400">02</span>
+              <h4 class="font-display text-lg font-bold text-choco-900 mt-2 mb-2">Desinfección Triple</h4>
+              <p class="text-sm text-choco-700">Lavado con agua purificada y desinfección orgánica para asegurar máxima limpieza sin alterar el sabor.</p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-crema-200 shadow-soft">
+              <span class="text-3xl font-display font-extrabold text-fresa-400">03</span>
+              <h4 class="font-display text-lg font-bold text-choco-900 mt-2 mb-2">Crema Batida en Frío</h4>
+              <p class="text-sm text-choco-700">Preparamos nuestras cremas en lotes pequeños cada mañana para mantener su consistencia sedosa.</p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-crema-200 shadow-soft">
+              <span class="text-3xl font-display font-extrabold text-fresa-400">04</span>
+              <h4 class="font-display text-lg font-bold text-choco-900 mt-2 mb-2">Armado al Momento</h4>
+              <p class="text-sm text-choco-700">Cortamos y servimos justo cuando ordenas para que los toppings conserven todo su crujido.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 5: RESEÑAS ==================== -->
+    <section id="tab-resenas" class="tab-panel">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Comunidad Fresa &amp; Nube</span>
+          <h2 class="font-display text-4xl font-bold text-choco-900 mt-1">Lo que dicen nuestros clientes</h2>
+          <p class="text-choco-700 mt-2">Nos encanta leer tu experiencia. ¡Déjanos tu reseña y aparecerá al instante!</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Lista de reseñas -->
+          <div id="reviews-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+
+          <!-- Formulario para nueva reseña -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-crema-200 p-6 sm:p-8 shadow-soft">
+            <h3 class="font-display text-2xl font-bold text-choco-900 mb-2">Deja tu reseña</h3>
+            <p class="text-sm text-choco-700 mb-6">¿Qué vaso probaste? Cuéntanos qué te pareció.</p>
+
+            <form id="review-form" onsubmit="submitReview(event)" class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold text-choco-900 mb-1.5">Tu nombre</label>
+                <input id="review-name" type="text" required placeholder="Ej. Mariana López" class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 focus:ring-2 focus:ring-fresa-200 outline-none text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-choco-900 mb-1.5">Calificación</label>
+                <div class="flex gap-2" id="star-selector">
+                  <!-- Botones de estrellas -->
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-choco-900 mb-1.5">Tu comentario</label>
+                <textarea id="review-text" rows="4" required placeholder="La crema de queso crema con Nutella está increíble..." class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 focus:ring-2 focus:ring-fresa-200 outline-none text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-full bg-fresa-500 hover:bg-fresa-600 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                Publicar Reseña
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 6: CONTACTO Y EVENTOS ==================== -->
+    <section id="tab-contacto" class="tab-panel">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-fresa-500">Visítanos o Cotiza</span>
+          <h2 class="font-display text-4xl font-bold text-choco-900 mt-1">Contacto y Eventos Especiales</h2>
+          <p class="text-choco-700 mt-2">Llevamos nuestro carrito artesanal de fresas con crema a bodas, XV años, cumpleaños y eventos corporativos.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Info de sucursal y eventos -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl border border-crema-200 p-6 sm:p-8 shadow-soft space-y-5">
+              <h3 class="font-display text-2xl font-bold text-choco-900">Nuestra Sucursal</h3>
+              <div class="space-y-4 text-sm text-choco-700">
+                <div class="flex items-start gap-3">
+                  <span class="text-xl">📍</span>
+                  <div>
+                    <p class="font-bold text-choco-900">Dirección</p>
+                    <p>Av. de las Flores #248, Local 4, Col. Jardines del Valle, Naucalpan, Edo. de Méx.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-xl">🕒</span>
+                  <div>
+                    <p class="font-bold text-choco-900">Horarios de Atención</p>
+                    <p>Lunes a Viernes: 12:00 PM – 9:00 PM</p>
+                    <p>Sábados y Domingos: 11:00 AM – 9:30 PM</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-xl">📱</span>
+                  <div>
+                    <p class="font-bold text-choco-900">WhatsApp y Pedidos</p>
+                    <p>+52 55 4820 1934 • hola@fresaynube.mx</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-fresa-500 to-fresa-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-3">Mesas de Postres</span>
+              <h3 class="font-display text-2xl font-bold mb-2">Carrito de Fresas con Crema</h3>
+              <p class="text-sm text-fresa-100 leading-relaxed mb-4">
+                Incluye barra personalizada con 2 horas de servicio, 3 tipos de crema, 8 toppings premium y personal uniformado. Paquetes desde 50 invitados.
+              </p>
+              <ul class="text-sm space-y-1.5 text-white/95">
+                <li>✓ Bodas y XV años</li>
+                <li>✓ Baby Showers y Bautizos</li>
+                <li>✓ Activaciones y eventos empresariales</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Formulario de contacto / cotización -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-crema-200 p-6 sm:p-8 shadow-soft">
+            <h3 class="font-display text-2xl font-bold text-choco-900 mb-2">Cotiza tu Evento o Escríbenos</h3>
+            <p class="text-sm text-choco-700 mb-6">Completa el formulario y te responderemos en menos de 24 horas.</p>
+
+            <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-choco-900 mb-1.5">Nombre completo</label>
+                  <input type="text" id="contact-name" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 focus:ring-2 focus:ring-fresa-200 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-choco-900 mb-1.5">Correo o Teléfono</label>
+                  <input type="text" id="contact-info" required placeholder="correo@ejemplo.com / 55..." class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 focus:ring-2 focus:ring-fresa-200 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-choco-900 mb-1.5">Motivo</label>
+                  <select id="contact-type" class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 outline-none text-sm">
+                    <option>Cotización de Carrito para Evento</option>
+                    <option>Pedido Especial / Mayoreo</option>
+                    <option>Duda General</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-choco-900 mb-1.5">Invitados aprox. (opcional)</label>
+                  <input type="number" id="contact-guests" min="10" placeholder="Ej. 80" class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-choco-900 mb-1.5">Mensaje y fecha del evento</label>
+                <textarea id="contact-msg" rows="4" required placeholder="Cuéntanos la fecha, zona y cualquier detalle especial..." class="w-full px-4 py-3 rounded-xl bg-crema-50 border border-crema-200 focus:border-fresa-500 focus:ring-2 focus:ring-fresa-200 outline-none text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-full bg-choco-800 hover:bg-choco-900 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                Enviar Solicitud
+              </button>
+            </form>
+
+            <!-- Mensaje de confirmación en página -->
+            <div id="contact-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <p class="font-bold text-base mb-1">¡Gracias por escribirnos! 🍓</p>
+              <p class="text-sm" id="contact-confirmation-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-choco-900 text-crema-100 py-10 border-t border-choco-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-xl text-white">Fresa &amp; Nube</p>
+        <p class="text-xs text-crema-200/80 mt-1">Fresas con Crema Artesanales • Hechas con amor cada día.</p>
+      </div>
+      <p class="text-xs text-crema-200/70">© 2026 Fresa &amp; Nube. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== CARRITO DESLIZABLE (DRAWER) ==================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-choco-900/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-crema-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-crema-200 flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-display text-2xl font-bold text-choco-900">Tu Carrito</h3>
+        <p class="text-xs text-choco-700" id="cart-subtitle">0 artículos seleccionados</p>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-crema-100 text-choco-800" aria-label="Cerrar carrito">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lista de artículos -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Resumen y botón confirmar -->
+    <div class="p-6 bg-white border-t border-crema-200 space-y-4">
+      <div class="flex items-center justify-between text-lg font-bold text-choco-900">
+        <span>Total</span>
+        <span id="cart-total" class="font-display text-2xl text-fresa-600">$0 MXN</span>
+      </div>
+      <button id="checkout-btn" onclick="confirmOrder()" class="w-full py-4 rounded-full bg-fresa-500 hover:bg-fresa-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg transition-all active:scale-95">
+        Confirmar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL DE CONFIRMACIÓN DE PEDIDO ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-choco-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-crema-200 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">✓</div>
+      <h3 class="font-display text-2xl font-bold text-choco-900">¡Pedido Confirmado!</h3>
+      <p class="text-sm text-choco-700">Estamos preparando tus fresas con crema al momento. Número de orden: <strong id="order-number" class="text-fresa-600">#FN-1024</strong></p>
+      <div id="order-summary-box" class="bg-crema-50 rounded-2xl p-4 text-left text-xs text-choco-800 space-y-1.5 max-h-48 overflow-y-auto border border-crema-200"></div>
+      <button onclick="closeOrderModal()" class="w-full py-3.5 rounded-full bg-choco-800 hover:bg-choco-900 text-white font-bold text-sm">
+        Seguir explorando
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-choco-900 text-white px-5 py-3 rounded-full text-sm font-semibold shadow-xl">
+    Producto agregado al carrito 🍓
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    // ==================== DATOS DEL MENÚ ====================
+    const MENU_PRODUCTS = [
+      {
+        id: 'vaso-clasico',
+        name: 'Vaso Clásico',
+        category: 'Clásicas',
+        size: 'Mediano (12 oz)',
+        price: 75,
+        featured: true,
+        accent: '#E11D48',
+        cream: '#FFF5EB',
+        desc: 'Fresas frescas del día bañadas en nuestra crema receta secreta de la casa con un toque de vainilla.'
+      },
+      {
+        id: 'fresa-suprema',
+        name: 'Fresa Suprema',
+        category: 'Especiales',
+        size: 'Grande (16 oz)',
+        price: 115,
+        featured: true,
+        accent: '#5C3A31',
+        cream: '#FDEBD9',
+        desc: 'Generosa porción de fresas con crema, cubierta de Nutella original, trozos de Ferrero Rocher y avellana.'
+      },
+      {
+        id: 'mazapan-lover',
+        name: 'Mazapán Lover',
+        category: 'Especiales',
+        size: 'Mediano (12 oz)',
+        price: 92,
+        featured: true,
+        accent: '#D97706',
+        cream: '#FEF3C7',
+        desc: 'Crema batida infusionada con cacahuate, fresas jugosas, mazapán artesanal desmoronado y cajeta.'
+      },
+      {
+        id: 'cheesecake-vaso',
+        name: 'Cheesecake de Fresa en Vaso',
+        category: 'Postres y Malteadas',
+        size: '12 oz',
+        price: 98,
+        featured: false,
+        accent: '#BE123C',
+        cream: '#FFF1F2',
+        desc: 'Capas de crema de queso Philadelphia, base crujiente de galleta mantequilla y mermelada artesanal de fresa.'
+      },
+      {
+        id: 'frappe-fresas',
+        name: 'Frappé de Fresas con Crema',
+        category: 'Postres y Malteadas',
+        size: '16 oz',
+        price: 89,
+        featured: false,
+        accent: '#F43F5E',
+        cream: '#FFE4EA',
+        desc: 'Bebida helada ultra cremosa licuada con fresas naturales, coronada con crema batida y jarabe de fresa.'
+      },
+      {
+        id: 'charola-familiar',
+        name: 'Charola Familiar (1 Litro)',
+        category: 'Clásicas',
+        size: '1 Litro (4 porciones)',
+        price: 185,
+        featured: false,
+        accent: '#E11D48',
+        cream: '#FFF8F3',
+        desc: 'Ideal para compartir en casa. Incluye 1 litro de fresas con crema clásica y 3 toppings por separado.'
+      }
+    ];
+
+    // ==================== OPCIONES DEL PERSONALIZADOR ====================
+    const CUSTOM_SIZES = [
+      { id: 'chico', name: 'Chico', oz: '8 oz', price: 55 },
+      { id: 'mediano', name: 'Mediano', oz: '12 oz', price: 75 },
+      { id: 'grande', name: 'Grande', oz: '16 oz', price: 95 },
+      { id: 'litro', name: 'Litro', oz: '32 oz', price: 175 }
+    ];
+
+    const CUSTOM_CREAMS = [
+      { id: 'clasica', name: 'Clásica de la casa', color: '#FFF6ED' },
+      { id: 'queso', name: 'Queso crema', color: '#FEFCE8' },
+      { id: 'yogurt', name: 'Yogurt con miel', color: '#FDF2F8' },
+      { id: 'avellana', name: 'Crema de avellana', color: '#EED6C4' }
+    ];
+
+    const CUSTOM_TOPPINGS = [
+      'Nuez', 'Granola', 'Oreo', 'Mazapán', 'Almendra', 'Chispas de chocolate', 'Coco rallado'
+    ];
+    const TOPPING_PRICE = 12;
+
+    const CUSTOM_SYRUPS = [
+      { id: 'lechera', name: 'Lechera', color: '#FEF9C3' },
+      { id: 'nutella', name: 'Nutella', color: '#4A2C2A' },
+      { id: 'cajeta', name: 'Cajeta', color: '#B45309' },
+      { id: 'chocolate', name: 'Chocolate líquido', color: '#2E1A18' }
+    ];
+
+    // ==================== ESTADO DE LA APLICACIÓN ====================
+    let activeTab = 'inicio';
+    let menuFilter = 'Todos';
+    let cart = [];
+
+    let customState = {
+      size: CUSTOM_SIZES[1],
+      cream: CUSTOM_CREAMS[0],
+      toppings: ['Nuez'],
+      syrup: CUSTOM_SYRUPS[0]
+    };
+
+    let selectedRating = 5;
+    let reviews = [
+      { name: 'Valeria Mendoza', rating: 5, text: 'La crema tiene una textura deliciosa, nada empalagosa y las fresas súper frescas. La Fresa Suprema es mi favorita.', date: 'Hace 2 días' },
+      { name: 'Carlos Ramírez', rating: 5, text: 'Contratamos su carrito para unos XV años y fue un éxito total. Todos los invitados repitieron vaso.', date: 'Hace 1 semana' },
+      { name: 'Sofía Herrera', rating: 5, text: 'Me encanta poder armar mi vaso con crema de queso crema, Oreo y Nutella. ¡Súper recomendado!', date: 'Hace 2 semanas' },
+      { name: 'Diego Torres', rating: 4, text: 'El frappé de fresas con crema está increíble para el calor. Excelente atención en sucursal.', date: 'Hace 3 semanas' }
+    ];
+
+    // ==================== NAVEGACIÓN ENTRE PESTAÑAS ====================
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+
+      // Actualizar estado visual de botones de navegación
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabId;
+        btn.className = isCurrent
+          ? 'nav-btn px-4 py-2 rounded-full text-sm font-bold bg-fresa-500 text-white shadow-sm transition-all'
+          : 'nav-btn px-4 py-2 rounded-full text-sm font-semibold text-choco-800 hover:bg-crema-200/70 transition-all';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabId;
+        btn.className = isCurrent
+          ? 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-fresa-100 text-fresa-600 transition-colors'
+          : 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-choco-800 hover:bg-crema-100 transition-colors';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // ==================== ILUSTRACIÓN SVG DE PRODUCTO ====================
+    function getProductSVG(accent, cream) {
+      return `
+        <svg viewBox="0 0 180 150" class="w-36 h-32 mx-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="138" rx="46" ry="7" fill="#4A2C2A" fill-opacity="0.1"/>
+          <path d="M52 54 L63 130 C64 134 72 137 90 137 C108 137 116 134 117 130 L128 54 Z" fill="${cream}" stroke="#E5D0C0" stroke-width="2.5"/>
+          <circle cx="75" cy="100" r="10" fill="#E11D48"/>
+          <circle cx="95" cy="108" r="11" fill="#BE123C"/>
+          <circle cx="107" cy="95" r="9" fill="#F43F5E"/>
+          <circle cx="84" cy="82" r="9" fill="#E11D48"/>
+          <path d="M50 56 C50 40 66 36 74 40 C80 28 100 28 106 40 C114 36 130 40 130 56 C130 66 116 72 90 72 C64 72 50 66 50 56 Z" fill="#FFFFFF" stroke="#F1E1D4" stroke-width="2"/>
+          <path d="M66 48 Q78 65 86 52 T112 52" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
+          <path d="M90 16 C82 16 78 23 80 30 C82 36 87 40 90 41 C93 40 98 36 100 30 C102 23 98 16 90 16 Z" fill="#E11D48"/>
+          <path d="M85 17 L90 12 L95 17 L90 20 Z" fill="#16A34A"/>
+        </svg>
+      `;
+    }
+
+    // ==================== RENDERIZAR PRODUCTOS ====================
+    function createProductCard(product) {
+      return `
+        <div class="bg-white rounded-3xl border border-crema-200 p-6 shadow-soft hover:shadow-card transition-all flex flex-col justify-between group">
+          <div>
+            <div class="bg-gradient-to-b from-crema-100/80 to-crema-50 rounded-2xl p-4 mb-5 group-hover:scale-[1.02] transition-transform">
+              ${getProductSVG(product.accent, product.cream)}
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-fresa-100 text-fresa-600">${product.category}</span>
+              <span class="text-xs font-semibold text-choco-700">${product.size}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-choco-900 mb-2">${product.name}</h3>
+            <p class="text-sm text-choco-700 leading-relaxed mb-5">${product.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-crema-100">
+            <span class="font-display text-2xl font-extrabold text-choco-900">$${product.price} <span class="text-xs font-sans font-semibold text-choco-700">MXN</span></span>
+            <button onclick="addProductToCart('${product.id}')" class="px-5 py-2.5 rounded-full bg-fresa-500 hover:bg-fresa-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
+              + Agregar
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeatured() {
+      const container = document.getElementById('featured-products');
+      container.innerHTML = MENU_PRODUCTS.filter(p => p.featured).map(createProductCard).join('');
+    }
+
+    function setMenuFilter(category) {
+      menuFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isSelected = btn.dataset.cat === category;
+        btn.className = isSelected
+          ? 'filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-choco-800 text-white shadow-md transition-all'
+          : 'filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-choco-800 border border-crema-200 hover:bg-crema-100 transition-all';
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = menuFilter === 'Todos'
+        ? MENU_PRODUCTS
+        : MENU_PRODUCTS.filter(p => p.category === menuFilter);
+      grid.innerHTML = filtered.map(createProductCard).join('');
+    }
+
+    // ==================== PERSONALIZADOR "ARMA TU VASO" ====================
+    function renderCustomizer() {
+      // Tamaños
+      document.getElementById('custom-sizes').innerHTML = CUSTOM_SIZES.map(s => {
+        const active = customState.size.id === s.id;
+        return `
+          <button onclick="selectCustomSize('${s.id}')" class="p-3.5 rounded-2xl border-2 text-left transition-all ${active ? 'border-fresa-500 bg-fresa-100/50 shadow-sm' : 'border-crema-200 hover:border-fresa-200 bg-crema-50/50'}">
+            <p class="font-bold text-sm text-choco-900">${s.name}</p>
+            <p class="text-xs text-choco-700">${s.oz}</p>
+            <p class="font-display font-bold text-fresa-600 mt-1">$${s.price}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Cremas
+      document.getElementById('custom-creams').innerHTML = CUSTOM_CREAMS.map(c => {
+        const active = customState.cream.id === c.id;
+        return `
+          <button onclick="selectCustomCream('${c.id}')" class="p-3.5 rounded-2xl border-2 flex items-center gap-3 text-left transition-all ${active ? 'border-fresa-500 bg-fresa-100/50 shadow-sm' : 'border-crema-200 hover:border-fresa-200 bg-crema-50/50'}">
+            <span class="w-6 h-6 rounded-full border border-choco-800/20 shrink-0" style="background:${c.color}"></span>
+            <span class="font-semibold text-sm text-choco-900">${c.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Toppings
+      document.getElementById('custom-toppings').innerHTML = CUSTOM_TOPPINGS.map(t => {
+        const active = customState.toppings.includes(t);
+        return `
+          <button onclick="toggleCustomTopping('${t}')" class="px-4 py-2 rounded-full text-sm font-semibold border transition-all ${active ? 'bg-fresa-500 text-white border-fresa-500 shadow-sm' : 'bg-crema-50 text-choco-800 border-crema-200 hover:border-fresa-400'}">
+            ${active ? '✓ ' : '+ '}${t}
+          </button>
+        `;
+      }).join('');
+
+      // Jarabes
+      document.getElementById('custom-syrups').innerHTML = CUSTOM_SYRUPS.map(sy => {
+        const active = customState.syrup.id === sy.id;
+        return `
+          <button onclick="selectCustomSyrup('${sy.id}')" class="p-3 rounded-2xl border-2 text-center transition-all ${active ? 'border-fresa-500 bg-fresa-100/50 shadow-sm' : 'border-crema-200 hover:border-fresa-200 bg-crema-50/50'}">
+            <span class="inline-block w-5 h-5 rounded-full border border-choco-800/20 mb-1" style="background:${sy.color}"></span>
+            <p class="font-semibold text-xs text-choco-900">${sy.name}</p>
+          </button>
+        `;
+      }).join('');
+
+      updateCustomPreview();
+    }
+
+    function selectCustomSize(id) {
+      customState.size = CUSTOM_SIZES.find(s => s.id === id);
+      renderCustomizer();
+    }
+
+    function selectCustomCream(id) {
+      customState.cream = CUSTOM_CREAMS.find(c => c.id === id);
+      renderCustomizer();
+    }
+
+    function toggleCustomTopping(name) {
+      if (customState.toppings.includes(name)) {
+        customState.toppings = customState.toppings.filter(t => t !== name);
+      } else {
+        customState.toppings.push(name);
+      }
+      renderCustomizer();
+    }
+
+    function selectCustomSyrup(id) {
+      customState.syrup = CUSTOM_SYRUPS.find(s => s.id === id);
+      renderCustomizer();
+    }
+
+    function getCustomPrice() {
+      return customState.size.price + (customState.toppings.length * TOPPING_PRICE);
+    }
+
+    function updateCustomPreview() {
+      const total = getCustomPrice();
+      document.getElementById('summary-size').textContent = `${customState.size.name} (${customState.size.oz})`;
+      document.getElementById('summary-cream').textContent = customState.cream.name;
+      document.getElementById('summary-toppings').textContent = customState.toppings.length ? customState.toppings.join(', ') : 'Sin toppings extra';
+      document.getElementById('summary-syrup').textContent = customState.syrup.name;
+      document.getElementById('custom-total-price').textContent = `$${total} MXN`;
+
+      // Escala visual según tamaño
+      const scaleMap = { chico: 0.85, mediano: 0.95, grande: 1.05, litro: 1.15 };
+      const scale = scaleMap[customState.size.id] || 1;
+
+      // Puntos visuales de toppings
+      const toppingDots = customState.toppings.map((_, idx) => {
+        const cx = 68 + ((idx * 17) % 48);
+        const cy = 44 + ((idx * 7) % 14);
+        return `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${idx % 2 === 0 ? '#5C3A31' : '#D97706'}"/>`;
+      }).join('');
+
+      document.getElementById('custom-cup-preview').innerHTML = `
+        <svg viewBox="0 0 180 160" class="w-48 h-44 transition-transform duration-300" style="transform: scale(${scale})" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="146" rx="48" ry="8" fill="#4A2C2A" fill-opacity="0.12"/>
+          <path d="M50 56 L62 136 C63 141 72 144 90 144 C108 144 117 141 118 136 L130 56 Z" fill="${customState.cream.color}" stroke="#E5D0C0" stroke-width="2.5"/>
+          <circle cx="74" cy="106" r="11" fill="#E11D48"/>
+          <circle cx="96" cy="112" r="12" fill="#BE123C"/>
+          <circle cx="109" cy="98" r="10" fill="#F43F5E"/>
+          <circle cx="84" cy="86" r="10" fill="#E11D48"/>
+          <path d="M48 58 C48 40 65 36 74 41 C80 28 100 28 106 41 C115 36 132 40 132 58 C132 69 116 75 90 75 C64 75 48 69 48 58 Z" fill="#FFFFFF" stroke="#F1E1D4" stroke-width="2"/>
+          <path d="M64 50 Q78 68 88 53 T114 53" fill="none" stroke="${customState.syrup.color}" stroke-width="4.5" stroke-linecap="round"/>
+          ${toppingDots}
+          <path d="M90 16 C82 16 78 23 80 30 C82 36 87 40 90 41 C93 40 98 36 100 30 C102 23 98 16 90 16 Z" fill="#E11D48"/>
+          <path d="M85 17 L90 11 L95 17 L90 20 Z" fill="#16A34A"/>
+        </svg>
+      `;
+    }
+
+    function addCustomCupToCart() {
+      const price = getCustomPrice();
+      const details = `${customState.size.name} • ${customState.cream.name} • Jarabe: ${customState.syrup.name}${customState.toppings.length ? ' • Toppings: ' + customState.toppings.join(', ') : ''}`;
+      const uniqueKey = 'custom-' + details;
+
+      const existing = cart.find(item => item.key === uniqueKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: uniqueKey,
+          name: 'Vaso Personalizado',
+          details,
+          price,
+          qty: 1
+        });
+      }
+      renderCart();
+      showToast('¡Tu vaso personalizado se agregó al carrito! 🍓');
+    }
+
+    // ==================== CARRITO DE COMPRAS ====================
+    function addProductToCart(productId) {
+      const product = MENU_PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.key === product.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: product.id,
+          name: product.name,
+          details: product.size,
+          price: product.price,
+          qty: 1
+        });
+      }
+      renderCart();
+      showToast(`${product.name} agregado al carrito 🍓`);
+    }
+
+    function updateCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-subtitle').textContent = `${totalItems} ${totalItems === 1 ? 'artículo' : 'artículos'} seleccionados`;
+      document.getElementById('cart-total').textContent = `$${totalPrice} MXN`;
+      document.getElementById('checkout-btn').disabled = cart.length === 0;
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="text-5xl">🍓</div>
+            <p class="font-display text-lg font-bold text-choco-900">Tu carrito está vacío</p>
+            <p class="text-sm text-choco-700">Explora el menú o arma tu vaso ideal.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-4 border border-crema-200 shadow-xs space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <h4 class="font-bold text-choco-900 text-sm">${item.name}</h4>
+              <p class="text-xs text-choco-700 mt-0.5 leading-relaxed">${item.details}</p>
+            </div>
+            <button onclick="removeCartItem(${idx})" class="text-xs text-fresa-600 hover:underline font-semibold shrink-0">Eliminar</button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-crema-100">
+            <div class="flex items-center gap-2">
+              <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-crema-100 hover:bg-crema-200 font-bold text-choco-900 flex items-center justify-center">−</button>
+              <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+              <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-crema-100 hover:bg-crema-200 font-bold text-choco-900 flex items-center justify-center">+</button>
+            </div>
+            <span class="font-display font-bold text-choco-900">$${item.price * item.qty} MXN</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function confirmOrder() {
+      if (cart.length === 0) return;
+      const orderNum = '#FN-' + Math.floor(1000 + Math.random() * 9000);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      document.getElementById('order-number').textContent = orderNum;
+      document.getElementById('order-summary-box').innerHTML = cart.map(i => `
+        <div class="flex justify-between gap-2">
+          <span><strong>${i.qty}x</strong> ${i.name}</span>
+          <span class="font-bold">$${i.price * i.qty}</span>
+        </div>
+      `).join('') + `
+        <div class="pt-2 mt-2 border-t border-crema-200 flex justify-between font-bold text-sm text-choco-900">
+          <span>Total pagado</span>
+          <span>$${total} MXN</span>
+        </div>
+      `;
+
+      cart = [];
+      renderCart();
+      toggleCart(false);
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== RESEÑAS ====================
+    function renderStarSelector() {
+      const container = document.getElementById('star-selector');
+      container.innerHTML = [1, 2, 3, 4, 5].map(num => `
+        <button type="button" onclick="setReviewRating(${num})" class="text-2xl transition-transform hover:scale-110 ${num <= selectedRating ? 'text-amber-400' : 'text-crema-300'}">★</button>
+      `).join('');
+    }
+
+    function setReviewRating(num) {
+      selectedRating = num;
+      renderStarSelector();
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('reviews-list');
+      container.innerHTML = reviews.map(r => `
+        <article class="bg-white rounded-3xl border border-crema-200 p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-lg mb-2">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+            <p class="text-sm text-choco-700 leading-relaxed mb-4">"${r.text}"</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-crema-100 text-xs">
+            <span class="font-bold text-choco-900">${r.name}</span>
+            <span class="text-choco-700/70">${r.date}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('review-name').value.trim();
+      const text = document.getElementById('review-text').value.trim();
+      if (!name || !text) return;
+
+      reviews.unshift({
+        name,
+        rating: selectedRating,
+        text,
+        date: 'Justo ahora'
+      });
+
+      document.getElementById('review-form').reset();
+      selectedRating = 5;
+      renderStarSelector();
+      renderReviews();
+      showToast('¡Gracias! Tu reseña ya está publicada ⭐');
+    }
+
+    // ==================== CONTACTO Y EVENTOS ====================
+    function submitContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const type = document.getElementById('contact-type').value;
+
+      const box = document.getElementById('contact-confirmation');
+      const txt = document.getElementById('contact-confirmation-text');
+      txt.textContent = `Recibimos tu solicitud de "${type}", ${name}. Nuestro equipo se pondrá en contacto contigo muy pronto.`;
+      box.classList.remove('hidden');
+
+      document.getElementById('contact-form').reset();
+      showToast('Solicitud enviada correctamente 📩');
+    }
+
+    // ==================== TOAST ====================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('inicio');
+      renderFeatured();
+      setMenuFilter('Todos');
+      renderCustomizer();
+      renderCart();
+      renderStarSelector();
+      renderReviews();
+    });
+  </script>
+</body>
+</html>
